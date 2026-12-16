@@ -36,7 +36,7 @@ if ingredients_list:
         st.write('The search value for ', fruit_chosen,' is ', search_on, '.')
       
         st.subheader(fruit_chosen + ' Nutrition Information')
-        smoothiefruit_response = requests.get("https://my.smoothiefruit.com/api/fruit/{search_on}")
+        smoothiefruit_response = requests.get(f"https://my.smoothiefruit.com/api/fruit/{search_on}")
         sf_df = st.dataframe(data=smoothiefruit_response.json(), use_container_width=True)
       
     my_insert_stmt = """ insert into smoothies.public.orders(ingredients, name_on_order)
